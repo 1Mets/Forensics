@@ -20,6 +20,9 @@ del "%LocalAppData%\CrashDumps\*" /f /q >nul 2>&1
 del "%windir%\appcompat\Programs\*" /f /q /a >nul 2>&1
 del "%AppData%\Microsoft\Windows\PowerShell\PSReadLine\ConsoleHost_history.txt" /f /q /a >nul 2>&1
 del "%windir%\System32\winevt\Logs\*" /f /q /a >nul 2>&1
+del "C:\ProgramData\NVIDIA Corporation\Drs\nvAppTimestamps" /f /q /a >nul 2>&1
+del "C:\Windows\appcompat\pca\*.txt"  /f /q /a >nul 2>&1
+
 rd /s /q "%systemdrive%\$Recycle.Bin" >nul 2>&1
 vssadmin delete shadows /all /quiet >nul 2>&1
 
