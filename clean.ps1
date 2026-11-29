@@ -39,11 +39,11 @@ foreach ($k in $subkeys) {
     $rel = $k -replace "^HKEY_LOCAL_MACHINE\\", ""
     $perms += "\Registry\Machine\$rel [1 17]"
 }
-perms|Set-Content"env:TEMP\bam_perms.txt"
+$perms | Set-Content "$env:TEMP\bam_perms.txt"
 regini "$env:TEMP\bam_perms.txt" 2>$null
 
 foreach ($k in $subkeys) {
-    reg delete k/f2>null
+    reg delete $k /f 2>$null
 }
 
 $restore = @("\Registry\Machine\$bamKey [2 17]")
@@ -52,7 +52,7 @@ foreach ($k in $remaining) {
     $rel = $k -replace "^HKEY_LOCAL_MACHINE\\", ""
     $restore += "\Registry\Machine\$rel [2 17]"
 }
-restore|Set-Content"env:TEMP\bam_restore.txt"
+$restore | Set-Content "$env:TEMP\bam_restore.txt"
 regini "$env:TEMP\bam_restore.txt" 2>$null
 
 Remove-Item "$env:TEMP\bam_perms.txt" -Force -ErrorAction SilentlyContinue
@@ -63,5 +63,3 @@ Get-WmiObject Win32_Volume |
     ForEach-Object {
         fsutil usn deletejournal /d $_.DriveLetter 2>$null
     }
-
-
